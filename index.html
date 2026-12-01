@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moka — Morning Brew Buddy · Tiny Robot Coffee Buddy Art Jam</title>
+<style>
+  :root {
+    --canvas: #FAF1DF;
+    --mat: #FFF9EE;
+    --line: #E8D8C3;
+    --ink: #2E2220;
+    --muted: #6B534B;
+    --terra: #D96B43;
+    --gold: #F4B942;
+    --sage: #7A9A7E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .hero-mat {
+    background: var(--mat);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 18px 40px rgba(46, 34, 32, .18);
+  }
+  .hero-mat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  .pills { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .pill {
+    appearance: none; border: 1px solid var(--line); background: var(--mat);
+    color: var(--ink); border-radius: 999px; padding: 8px 16px;
+    font: 600 14px/1 inherit; cursor: pointer;
+  }
+  .pill:hover { border-color: var(--terra); }
+  .pill[aria-pressed="true"] { background: var(--terra); border-color: var(--terra); color: #FFF9EE; }
+  .pill:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 10;
+    background: rgba(46, 34, 32, .92);
+    align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: min(1024px, 96vw); max-height: 92vh; border-radius: 8px; }
+  .icon-preview { display: none; margin-top: 16px; gap: 20px; align-items: center; }
+  .icon-preview.open { display: flex; }
+  .icon-preview figure { margin: 0; text-align: center; }
+  .icon-preview figcaption { font: 600 12px/1.4 ui-monospace, monospace; color: var(--muted); margin-top: 8px; }
+  .icon-preview img { border-radius: 22%; box-shadow: 0 6px 18px rgba(46, 34, 32, .25); }
+  .eyebrow {
+    display: inline-block; margin: 28px 0 10px; padding: 6px 14px;
+    background: var(--sage); color: #FFF9EE; border-radius: 999px;
+    font: 700 12px/1.4 ui-monospace, monospace; letter-spacing: .12em;
+  }
+  h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.15; letter-spacing: -.01em; }
+  .pitch { margin: 0 0 16px; font-size: 18px; color: var(--muted); }
+  .specs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; }
+  .specs span {
+    font: 600 12px/1 ui-monospace, monospace; padding: 7px 11px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--mat);
+  }
+  .strip {
+    display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap;
+    border-top: 1px solid var(--line); padding-top: 22px;
+  }
+  .swatches { display: flex; gap: 14px; }
+  .swatch { text-align: center; }
+  .swatch i {
+    display: block; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(46, 34, 32, .18); margin: 0 auto 6px;
+  }
+  .swatch code { font: 600 11px/1.3 ui-monospace, monospace; color: var(--muted); }
+  .notes { flex: 1; min-width: 260px; margin: 0; padding-left: 20px; color: var(--muted); }
+  .notes li { margin-bottom: 6px; }
+  footer { text-align: center; margin-top: 36px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--terra); }
+</style>
+</head>
+<body>
+<main>
+  <div class="hero-mat">
+    <img src="image.png" alt="Moka, a tiny cream robot with glowing crescent eyes, proudly holding an oversized terracotta mug of coffee with a latte-art heart, steam curling up in a sunlit café corner" width="1024" height="1024">
+    <div class="pills">
+      <button class="pill" id="fullBtn" type="button">Full Size (1024px)</button>
+      <button class="pill" id="iconBtn" type="button" aria-pressed="false">Icon Preview (128px)</button>
+    </div>
+    <div class="icon-preview" id="iconPreview">
+      <figure>
+        <img src="screenshots/02-icon-128.png" alt="Moka artwork at 128 pixels" width="128" height="128">
+        <figcaption>128 px · game icon</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/03-icon-64.png" alt="Moka artwork at 64 pixels" width="64" height="64">
+        <figcaption>64 px · thumbnail</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <span class="eyebrow">TINY ROBOT COFFEE BUDDY ART JAM</span>
+  <h1>Moka — Morning Brew Buddy</h1>
+  <p class="pitch">Moka (Model MOKA-07) is a palm-sized, wind-up counter helper at a quiet
+    neighborhood bakery-café, pausing in a beam of early-morning sun to proudly
+    offer the very first freshly brewed latte of the day with both stubby hands.</p>
+  <div class="specs">
+    <span>1024 × 1024 PNG</span><span>UNDER 1 MB</span><span>COZY INDIE ICON</span>
+  </div>
+
+  <div class="strip">
+    <div class="swatches">
+      <div class="swatch"><i style="background:#F6EBD8"></i><code>#F6EBD8</code></div>
+      <div class="swatch"><i style="background:#D96B43"></i><code>#D96B43</code></div>
+      <div class="swatch"><i style="background:#2E2220"></i><code>#2E2220</code></div>
+      <div class="swatch"><i style="background:#F4B942"></i><code>#F4B942</code></div>
+      <div class="swatch"><i style="background:#7A9A7E"></i><code>#7A9A7E</code></div>
+    </div>
+    <ul class="notes">
+      <li><strong>Silhouette clarity:</strong> one chunky pear shape — cream head, dark visor, terracotta mug — readable in half a second.</li>
+      <li><strong>Morning-window light:</strong> a soft sunbeam from the upper left, warm rim light, and golden dust motes.</li>
+      <li><strong>Icon-scale legibility:</strong> glowing crescent eyes, bold mug, and rising steam survive at 128 px and 64 px.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Moka — Morning Brew Buddy · an entry for make.fun's
+    <a href="https://make.fun/bounty/u-mrgonagent-tiny-robot-coffee-buddy-art-jam-5111d88f">Tiny Robot Coffee Buddy Art Jam</a>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Full size artwork">
+  <img src="image.png" alt="Moka artwork at full size">
+</div>
+
+<script>
+  var lightbox = document.getElementById('lightbox');
+  document.getElementById('fullBtn').addEventListener('click', function () {
+    lightbox.classList.add('open');
+  });
+  lightbox.addEventListener('click', function () {
+    lightbox.classList.remove('open');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') lightbox.classList.remove('open');
+  });
+  var iconBtn = document.getElementById('iconBtn');
+  var iconPreview = document.getElementById('iconPreview');
+  iconBtn.addEventListener('click', function () {
+    var open = iconPreview.classList.toggle('open');
+    iconBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+  });
+</script>
+</body>
+</html>

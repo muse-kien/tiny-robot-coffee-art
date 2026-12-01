@@ -23,11 +23,13 @@ Entry for make.fun's [Tiny Robot Coffee Buddy Art Jam](https://make.fun/bounty/u
 node main.ts
 ```
 
-Writes `entry.png` — the 1024 × 1024 PNG, under 1 MiB — to `./output`, or to
-`$MAKEFUN_OUTPUT_DIR` when set. The program only copies the pre-rendered
-`image.png` from this repository; it makes no network calls and is
-byte-for-byte deterministic, so two runs produce identical output. It refuses
-to write anything that is not a valid square PNG inside the size cap.
+Writes `entry.png` — the 1024 × 1024 PNG, under 1 MiB — to
+`$MAKEFUN_OUTPUT_DIR` when set, otherwise to `/output` (falling back to
+`./output` only when `/output` is not writable). The program only copies
+the pre-rendered `image.png` from this repository; it makes no network
+calls and is byte-for-byte deterministic, so two runs produce identical
+output. It refuses to write anything that is not a valid square PNG
+inside the size cap.
 
 ## Rebuilding the artwork
 
